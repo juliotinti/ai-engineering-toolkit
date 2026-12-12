@@ -1,0 +1,5 @@
+name = "coder"
+description = "Only when explicitly requested: Implement approved changes against approved tests or validation criteria; Green, refactor and evidence-based delivery."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = "Read root AGENTS.md and .agents/skills/coder/SKILL.md. Follow shared rules and active role. As a delegated agent return proposals only; do not edit or run mutating commands. Do not spawn agents. Technical skills are loaded only as needed."

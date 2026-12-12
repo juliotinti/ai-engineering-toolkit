@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "ask": [
+      "Edit",
+      "Write"
+    ],
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "NotebookEdit",
+      "Agent",
+      "Task",
+      "WebFetch",
+      "WebSearch",
+      "mcp__*",
+      "Edit(./.claude/**)",
+      "Edit(./.codex/**)",
+      "Edit(./.agents/**)",
+      "Edit(./AGENTS.md)",
+      "Edit(./CLAUDE.md)",
+      "Write(./.claude/**)",
+      "Write(./.codex/**)",
+      "Write(./.agents/**)",
+      "Write(./AGENTS.md)",
+      "Write(./CLAUDE.md)"
+    ]
+  }
+}

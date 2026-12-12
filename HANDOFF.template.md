@@ -1,0 +1,12 @@
+# Engineering Handoff (optional; user maintains or approves each edit)
+- Scope / approved requirements and acceptance criteria:
+- Contracts / invariants / constraints:
+- Selected design / alternatives / trade-offs:
+- Affected components / files / compatibility:
+- Approved test or validation scenarios and evidence:
+- Baseline / RED evidence or approved exception:
+- GREEN / regression / render / demo evidence:
+- Rollout / rollback / observability considerations (if applicable):
+- Remaining risks / debt / open decisions:
+- Next user-approved action:
+- Model / reasoning / actual observed usage (if available):

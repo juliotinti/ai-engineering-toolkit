@@ -1,0 +1,9 @@
+# Safe defaults. Project must be trusted for this file to load.
+# Select actual model with /model; this is the starting model only.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "read-only"
+approval_policy = "never"
+# No native writes in the default mode. User manually applies proposed diffs.
+# Optional supervised mode: see README.md. Never enable broad writes.
+web_search = "disabled"

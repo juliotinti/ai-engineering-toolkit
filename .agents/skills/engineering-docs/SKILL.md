@@ -1,0 +1,13 @@
+---
+name: engineering-docs
+description: Architecture records, technical documentation, ADRs, Git diff review,
+  commit messages and handoffs.
+---
+
+Follow the root engineering rules. Remain in the active role. This skill grants no new permissions. Do not invoke another role or edit automatically.
+
+# Documentation and change communication
+- Scale documentation to impact. Small work: compact plan, decisions, validation and risks in chat. Larger cross-component changes: overview, contracts, a diagram/sequence, implementation order, migration/rollback and operational notes where useful. Avoid mandatory document packages.
+- For significant decisions use references/adr-template.md: context, decision, alternatives, consequences and revisit conditions. Record assumptions and facts separately. For documentation file changes, show exact content and get one-file approval; Planner/Review only propose text, never write.
+- For commit messages use references/commit-messages.md; base on actual diff, explain why as well as what, use imperative mood and existing repo conventions. Propose commit messages only; no commit or push.
+- Keep handoffs focused on approved requirements, contracts, decisions, test evidence and next action. When user asks for a debt/lessons log, propose entries for approval; avoid recording sensitive information. Do not treat documentation as approval to implement.
