@@ -3,7 +3,7 @@
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
-approval_policy = "never"
-# No native writes in the default mode. User manually applies proposed diffs.
-# Optional supervised mode: see README.md. Never enable broad writes.
+approval_policy = "on-request"
+# Source patches are manually applied by default. Request narrow one-time approval for routine development commands blocked by sandbox.
+# Never use shell escalation to edit source. See README.md.
 web_search = "disabled"

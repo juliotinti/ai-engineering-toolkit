@@ -3,7 +3,7 @@ name: coder
 description: 'Only when explicitly requested: Implement approved changes against approved
   tests or validation criteria; Green, refactor and evidence-based delivery.'
 model: sonnet
-tools: Read, Glob, Grep, Edit, Write
+tools: Read, Glob, Grep, Edit, Write, Bash
 permissionMode: default
 ---
 

@@ -3,7 +3,7 @@ name: tester
 description: 'Only when explicitly requested: Co-design meaningful tests and validation,
   then propose approved tests before production changes. TDD Red phase.'
 model: haiku
-tools: Read, Glob, Grep, Edit, Write
+tools: Read, Glob, Grep, Edit, Write, Bash
 permissionMode: default
 ---
 

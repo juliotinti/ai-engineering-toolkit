@@ -3,10 +3,10 @@
     "defaultMode": "default",
     "ask": [
       "Edit",
-      "Write"
+      "Write",
+      "Bash"
     ],
     "deny": [
-      "Bash",
       "PowerShell",
       "NotebookEdit",
       "Agent",
@@ -18,7 +18,9 @@
       "Edit(./.codex/**)",
       "Edit(./.agents/**)",
       "Edit(./AGENTS.md)",
-      "Edit(./CLAUDE.md)"
+      "Edit(./CLAUDE.md)",
+      "Bash(sed -i*)",
+      "Bash(sed --in-place*)"
     ]
   }
 }
