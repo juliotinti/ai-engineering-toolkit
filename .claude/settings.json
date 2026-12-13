@@ -18,12 +18,7 @@
       "Edit(./.codex/**)",
       "Edit(./.agents/**)",
       "Edit(./AGENTS.md)",
-      "Edit(./CLAUDE.md)",
-      "Write(./.claude/**)",
-      "Write(./.codex/**)",
-      "Write(./.agents/**)",
-      "Write(./AGENTS.md)",
-      "Write(./CLAUDE.md)"
+      "Edit(./CLAUDE.md)"
     ]
   }
 }

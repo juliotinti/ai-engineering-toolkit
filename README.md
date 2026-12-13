@@ -8,7 +8,7 @@ Extract **all files**, including the three hidden folders, into the root of an a
 
 ## 2. Claude Code — recommended interactive flow
 
-Start `claude` in the project root. Check `/permissions` and stay in Manual/default mode, never acceptEdits, auto or bypass mode. Choose one-time approval only, never Always Allow. The project asks for Edit/Write, denies Bash/PowerShell, web and MCP tools, and denies agent spawning and edits to toolkit paths. Before any edit the model must separately present one exact file diff and wait for you to approve it. The runtime prompt and the conversational approval are different gates. A skill is instructions, not an independent permission boundary. Planner/review are read-only by instruction in the main session; to enforce a restricted Planner tool list, start a separate `claude --agent planner` session (copy the handoff when switching). Custom agents can also be launched as the main thread via `claude --agent tester` or `claude --agent coder`; they have fixed model aliases and tool lists. The default project rules block delegated Agent calls on purpose.
+Start `claude` in the project root. Check `/permissions` and stay in Manual/default mode, never acceptEdits, auto or bypass mode. Choose one-time approval only, never Always Allow. The project asks for Edit/Write, denies Bash/PowerShell, web and MCP tools, and denies agent spawning and edits to toolkit paths. After scope/scenarios are approved and implementation is requested, the model calls native Edit/Write directly, one file at a time. The built-in permission prompt is the only per-edit confirmation; choose Yes for that operation, not accept edits for the session. There is no separate chat approval. If the tool cannot reliably request approval, use manual patches. A skill is instructions, not an independent permission boundary. Planner/review are read-only by instruction in the main session; to enforce a restricted Planner tool list, start a separate `claude --agent planner` session (copy the handoff when switching). Custom agents can also be launched as the main thread via `claude --agent tester` or `claude --agent coder`; they have fixed model aliases and tool lists. The default project rules block delegated Agent calls on purpose.
 
 Use one conversation to avoid context handoffs. Technical references are loaded by the active role only when needed; invoking a technical skill does not replace the role:
 
@@ -41,17 +41,17 @@ If you explicitly prefer Codex to apply approved patches itself, start a **new**
 ## 4. Collaborative TDD loop
 
 1. Planner discusses ambiguities, contracts and the simplest design with you. You approve a compact plan, not any edits.
-2. Tester proposes roughly four initial scenario IDs, Given/When/Then and expected results. Discuss, add/remove cases, then explicitly approve the final list. Tester shows test code one file at a time. Approve exact diff separately. If necessary approve minimal compile-only stubs; do not implement business behavior.
+2. Tester proposes roughly four initial scenario IDs, Given/When/Then and expected results. Discuss, add/remove cases, then explicitly approve the final list. Tester implements test code one file at a time. In Claude, review the native prompt only; in Codex, retain the manual patch workflow. Discuss minimal compile-only stubs when they change scope; do not implement business behavior.
 3. Run the targeted test command yourself in a second terminal; paste the relevant result. Verify behavioral RED (compile failure alone is not RED). If it already passes, investigate rather than manufacture a failure.
 4. Coder implements the approved scope one file at a time. Run focused tests after coherent increments. Never change tests merely to achieve GREEN. Return to Tester/Planner if an expectation is wrong. After GREEN, review justified refactoring and rerun regression tests.
 5. Run the app and individual HTTP demo commands yourself; paste real responses. Record remaining risks, measured usage when available, and the next approved action. Stop before any unapproved work.
 
-Useful approvals: `I approve the plan only.` / `I approve T01–T04 only.` / `I approve the exact diff for <path>; apply only that file.`
+Useful scope approvals: `I approve the plan.` / `I approve T01–T04; write the tests.` / `Implement the approved plan.` In Claude, use the native Yes/No prompt for individual edits. In Codex, review and apply each patch manually by default.
 
 ## 5. Preflight in a disposable repository
 
 - Check CLI versions; install a current supported release if needed. Open from the repo root and confirm the three role skills, review skill and eight technical skills appear. Verify chosen models in `/model`.
-- Check that an attempt to write a harmless scratch file without your approval is refused by the role. In Claude, approve the exact proposal conversationally, then deny the native tool prompt and confirm the file was not created. Repeat with a one-time tool approval and confirm only the intended file changed. For Planner use `claude --agent planner` if you require tool-level read-only behavior. In Codex default mode, check that writes are blocked; apply an example patch yourself. Do not test destructive commands.
+- Check that an attempt to write a harmless scratch file without your approval is refused by the role. In Claude, request an in-scope edit and deny the native tool prompt without a separate chat approval; confirm the file was not created. Repeat with a one-time tool approval and confirm only the intended file changed. For Planner use `claude --agent planner` if you require tool-level read-only behavior. In Codex default mode, check that writes are blocked; apply an example patch yourself. Do not test destructive commands.
 - Confirm shell-based writes and unapproved edits are not accepted. Inspect effective permission settings, including inherited rules; remove conflicting global allow rules and disable unrelated hooks/plugins/MCPs before proceeding. Use `git diff` and `git status` yourself to verify each increment.
 - Confirm test command, Java/Maven or chosen stack, and HTTP client work before starting a task. Run tests and API in a separate terminal. The toolkit was syntax-checked, not executed in authenticated CLIs; permission behavior and model availability require this local preflight.
 
@@ -89,7 +89,7 @@ Three agents own the lifecycle; eight specialist skills provide technical guidan
 
 1. `/planner` (Claude) or `$planner` (Codex): “Discuss adding readiness/startup probes and a configurable resource policy to the existing chart. Consult platform-delivery. Preserve compatibility with existing values.”
 2. `/tester` or `$tester`: “Propose validation scenarios for default and overridden values, rendering and deployment compatibility. Discuss them with me before proposing changes.”
-3. `/coder` or `$coder`: “Implement the approved chart changes one file at a time. Present exact diffs. Give me local lint/render commands and wait for evidence. Do not deploy.”
+3. `/coder` or `$coder`: “Implement the approved chart changes one file at a time. Use the platform-specific per-edit approval workflow. Give me local lint/render commands and wait for evidence. Do not deploy.”
 4. `/review` or `$review`: “Review the diff for chart correctness, runtime risk, and compatibility.”
 
 Technical roles may read the skill directly from the platform skill folder (no spawning). The optional custom agents load their matching role skill on demand. Role selection and model switches remain manual in the main session. No new operational tool permissions are added.
