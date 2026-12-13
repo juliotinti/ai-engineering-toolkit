@@ -1,4 +1,4 @@
-# AI Engineering Workflow v2.2
+# AI Engineering Workflow v2.3
 
 Reusable Claude Code and Codex configuration for collaborative software engineering. No application-specific code, shell scripts, hooks, MCP servers, or dependencies are included. Use only in authorized projects and follow your organization's security and AI-use policies.
 
@@ -10,7 +10,7 @@ Extract **all files**, including the three hidden folders, into the root of an a
 
 Start `claude` in the project root. Check `/permissions` and stay in Manual/default mode, never acceptEdits, auto or bypass mode. Choose one-time approval only, never Always Allow. The project asks for Edit/Write and Bash, denies PowerShell, web and MCP tools, and denies agent spawning and edits to toolkit paths. After scope/scenarios are approved and implementation is requested, the model calls native Edit/Write directly, one file at a time. The built-in permission prompt is the only per-edit confirmation; choose Yes for that operation, not accept edits for the session. There is no separate chat approval. If the tool cannot reliably request approval, use manual patches. A skill is instructions, not an independent permission boundary. Planner/review are read-only by instruction in the main session; to enforce a restricted Planner tool list, start a separate `claude --agent planner` session (copy the handoff when switching). Custom agents can also be launched as the main thread via `claude --agent tester` or `claude --agent coder`; they have fixed model aliases and tool lists. The default project rules block delegated Agent calls on purpose.
 
-Use one conversation to avoid context handoffs. Technical references are loaded by the active role only when needed; invoking a technical skill does not replace the role:
+Use one conversation per coherent task to preserve decisions across roles. At task boundaries, copy/save the compact handoff before starting a fresh context. Technical references are loaded by the active role only when needed; invoking a technical skill does not replace the role:
 
 | Stage | Model | Skill |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ If you explicitly prefer Codex to apply approved patches itself, the same read-o
 1. Planner discusses ambiguities, contracts and the simplest design with you. You approve a compact plan, not any edits.
 2. Tester proposes roughly four initial scenario IDs, Given/When/Then and expected results. Discuss, add/remove cases, then explicitly approve the final list. Tester implements test code one file at a time. In Claude, review the native prompt only; in Codex, retain the manual patch workflow. Discuss minimal compile-only stubs when they change scope; do not implement business behavior.
 3. Tester runs the targeted test command with native approval when needed, or asks you to run it if blocked. Verify behavioral RED (compile failure alone is not RED). If it already passes, investigate rather than manufacture a failure.
-4. Coder implements the approved scope one file at a time. Run focused tests after coherent increments. Never change tests merely to achieve GREEN. Return to Tester/Planner if an expectation is wrong. After GREEN, review justified refactoring and rerun regression tests.
+4. Coder implements the approved scope one file at a time. Run focused tests after coherent increments. Never change test behavior merely to achieve GREEN. Mechanical test package/import/symbol/file renames required by an approved refactor are allowed, with the same file approval, no changes to scenarios/assertions/discovery, and regression verification. Return to Tester/Planner if an expectation is wrong. After GREEN, review justified refactoring and rerun regression tests.
 5. Coder runs the app and individual local HTTP demo commands where permitted; otherwise you run them and share real responses. Record remaining risks, measured usage when available, and the next approved action. Stop before any unapproved work.
 
 Useful scope approvals: `I approve the plan.` / `I approve T01–T04; write the tests.` / `Implement the approved plan.` In Claude, use the native Yes/No prompt for individual edits. In Codex, review and apply each patch manually by default.
@@ -57,7 +57,11 @@ Useful scope approvals: `I approve the plan.` / `I approve T01–T04; write the 
 
 ## 6. Context and cost
 
-Use one conversation per coherent task. Don't start new agents for each step. Keep handoffs compact and use targeted reads. The cheap model is for narrow tasks, not guaranteed lower token count. Higher reasoning may save rework when a task is difficult. Use available CLI usage/status reports and note actual measured consumption; do not invent token savings. If changing CLIs, paste the approved handoff and actual test evidence, not the full transcript.
+Use one conversation per coherent task, not one enormous conversation per project. Don't start new agents for each step. During planning/testing discussion, return only changes and open questions; consolidate once after approval. Keep handoffs compact and use targeted reads. Run focused checks directly when permissions allow and report only evidence and relevant failure excerpts.
+
+At a new task boundary, ask for a compact handoff (see HANDOFF.template.md), copy/save it and ensure the code/test state is known. In Claude Code, `/clear` starts a fresh context; use it only after preserving needed decisions, or use `/compact` when continuity matters. In Codex, start a fresh session or use the client's available compaction command after preserving the handoff. Paste the handoff and next requirement, not the full transcript. No automatic clearing. Compare actual usage before and after; a fresh session may reduce history but also lose cache reuse.
+
+For mechanical Coder tasks (imports, straightforward renames, boilerplate), consider Haiku or Luna if the task is well bounded and the user agrees. Keep Sonnet/Sol as the normal Coder model for business logic and debugging. Escalate for correctness-sensitive work, not by default. Avoid switching on every small edit; model changes can reduce cache reuse. Record `/usage` and `/context` in Claude or available usage in Codex at task boundaries, along with actual model, elapsed active time, test evidence and rework. The cheap model is for narrow tasks, not guaranteed lower token count. Higher reasoning may save rework when a task is difficult. Use available CLI usage/status reports and note actual measured consumption; do not invent token savings. If changing CLIs, paste the approved handoff and actual test evidence, not the full transcript.
 
 See [EVALUATION.md](EVALUATION.md) for a behavioral validation checklist and a repeatable comparison with other workflows.
 
