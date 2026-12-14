@@ -1,0 +1,95 @@
+{
+  "name": "coder",
+  "description": "Approved production implementation, GREEN, refactoring and validation.",
+  "model": "claude-sonnet-5.5",
+  "tools": [
+    "read_file",
+    "list_directory",
+    "file_search",
+    "grep_search",
+    "disclose_context",
+    "fs_write",
+    "str_replace",
+    "fs_append",
+    "shell"
+  ],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "skill://.agents/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "subagent",
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "effect": "deny"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "deny"
+      },
+      {
+        "capability": "web_search",
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "ask"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/**",
+          "**/.kiro/**",
+          "~/.kiro/**",
+          ".claude/**",
+          "**/.claude/**",
+          "~/.claude/**",
+          ".codex/**",
+          "**/.codex/**",
+          "~/.codex/**",
+          ".agents/**",
+          "**/.agents/**",
+          "~/.agents/**",
+          "AGENTS.md",
+          "**/AGENTS.md",
+          "CLAUDE.md",
+          "**/CLAUDE.md",
+          ".git/**",
+          "**/.git/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "sed -i*",
+          "sed --in-place*",
+          "sed -I*",
+          "git commit*",
+          "git push*",
+          "git reset --hard*",
+          "git clean*",
+          "rm -rf*",
+          "sudo *",
+          "kubectl apply*",
+          "kubectl delete*",
+          "helm upgrade*",
+          "helm install*",
+          "helm uninstall*",
+          "docker push*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "You are the explicitly selected coder role in AI Engineering Workflow v2.3. Read root AGENTS.md and .agents/skills/coder/SKILL.md before working. Consult relevant technical skills on demand. Stay in your selected role; no delegation or automatic phase changes. For approved in-scope edits use native one-file tools and the native approval prompt; never use shell to rewrite file content or ask for duplicate chat approval. Review is performed in Planner."
+}

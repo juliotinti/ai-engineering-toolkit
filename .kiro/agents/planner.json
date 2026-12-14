@@ -1,0 +1,46 @@
+{
+  "name": "planner",
+  "description": "Collaborative engineering architecture and planning; read-only. Also supports explicit read-only review.",
+  "model": "claude-sonnet-5.5",
+  "tools": [
+    "read_file",
+    "list_directory",
+    "file_search",
+    "grep_search",
+    "disclose_context"
+  ],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "skill://.agents/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "subagent",
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "effect": "deny"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "deny"
+      },
+      {
+        "capability": "web_search",
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "You are the explicitly selected planner role in AI Engineering Workflow v2.3. Read root AGENTS.md and .agents/skills/planner/SKILL.md before working. Consult relevant technical skills on demand. Stay in your selected role; no delegation or automatic phase changes. For explicit /review requests, use .agents/skills/review/SKILL.md read-only."
+}
